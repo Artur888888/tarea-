@@ -1,0 +1,50 @@
+/* Fondo oscuro estilo consola y adaptación para tablet */
+html, body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: #020617;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.2), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.16), transparent 50%);
+    background-attachment: scroll;
+}
+
+/* Lienzo del mar de símbolos en el fondo */
+#marSimbolos {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body > :not(#marSimbolos) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ajuste automático para pantallas de tablet */
+@media (max-width: 900px) {
+    body {
+        padding: 12px !important;
+    }
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100% !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+    .sidebar h3 {
+        width: 100%;
+        margin: 0 0 6px 0;
+    }
+    .sidebar .btn {
+        width: auto !important;
+        flex: 1 1 auto;
+    }
+}
